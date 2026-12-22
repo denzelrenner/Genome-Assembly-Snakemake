@@ -212,7 +212,7 @@ rule create_trash_bedgraph:
     threads:
         16
     resources:
-        runtime=480,
+        runtime=1800,
         mem_mb=100000,
     conda:
         '../../envs/trash-v2.yml'
