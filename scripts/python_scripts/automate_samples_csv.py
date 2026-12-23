@@ -2,7 +2,7 @@ import argparse
 import os
 import pandas as pd
 
-vars = argparse.ArgumentParser(description='Create template samples.csv file given a directory of Hifi reads')
+vars = argparse.ArgumentParser(description='Create template samples.csv file given a directory of HiFi reads')
 
 vars.add_argument('-i','--hifi',dest='hifiDir', type=str, required=True, help='absolute path to directory with hifi reads')
 

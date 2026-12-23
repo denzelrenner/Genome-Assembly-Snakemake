@@ -87,7 +87,7 @@ if len(sample_haplomeSize) == 1:
     for s,hapSize in sample_haplomeSize.items():
 
         # first check if we have hifi, hic1, and hic2 files
-        hifi = (seqkit_tsv_to_df(f'{s}/s2_input_data_qc/Hifi/{s}.hifi.tsv',haplomeSize=hapSize,sampleAsCol=True),'hifi') if os.path.exists(f'{s}/s2_input_data_qc/Hifi/{s}.hifi.tsv') else None
+        hifi = (seqkit_tsv_to_df(f'{s}/s2_input_data_qc/HiFi/{s}.hifi.tsv',haplomeSize=hapSize,sampleAsCol=True),'hifi') if os.path.exists(f'{s}/s2_input_data_qc/HiFi/{s}.hifi.tsv') else None
         hic1 = (seqkit_tsv_to_df(f'{s}/s2_input_data_qc/HiC1/{s}.hic1.tsv',haplomeSize=hapSize,sampleAsCol=True),'hic1') if os.path.exists(f'{s}/s2_input_data_qc/HiC1/{s}.hic1.tsv') else None
         hic2 = (seqkit_tsv_to_df(f'{s}/s2_input_data_qc/HiC2/{s}.hic2.tsv',haplomeSize=hapSize,sampleAsCol=True),'hic2') if os.path.exists(f'{s}/s2_input_data_qc/HiC2/{s}.hic2.tsv') else None
 
@@ -115,7 +115,7 @@ elif len(sample_haplomeSize) > 1:
     for s,hapSize in sample_haplomeSize.items():
 
         # create dfs for each input data type
-        hifi = seqkit_tsv_to_df(f'{s}/s2_input_data_qc/Hifi/{s}.hifi.tsv',haplomeSize=hapSize,sampleAsCol=True) if os.path.exists(f'{s}/s2_input_data_qc/Hifi/{s}.hifi.tsv') else None
+        hifi = seqkit_tsv_to_df(f'{s}/s2_input_data_qc/HiFi/{s}.hifi.tsv',haplomeSize=hapSize,sampleAsCol=True) if os.path.exists(f'{s}/s2_input_data_qc/HiFi/{s}.hifi.tsv') else None
         hic1 = seqkit_tsv_to_df(f'{s}/s2_input_data_qc/HiC1/{s}.hic1.tsv',haplomeSize=hapSize,sampleAsCol=True) if os.path.exists(f'{s}/s2_input_data_qc/HiC1/{s}.hic1.tsv') else None
         hic2 = seqkit_tsv_to_df(f'{s}/s2_input_data_qc/HiC2/{s}.hic2.tsv',haplomeSize=hapSize,sampleAsCol=True) if os.path.exists(f'{s}/s2_input_data_qc/HiC2/{s}.hic2.tsv') else None
 

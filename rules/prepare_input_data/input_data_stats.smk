@@ -1,8 +1,8 @@
 rule get_input_hifi_stats:
     input:
-        fastq="{sample}/s1_get_input_data/Hifi/{sample}.fastq.gz",
+        fastq="{sample}/s1_get_input_data/HiFi/{sample}.fastq.gz",
     output:
-        tsv="{sample}/s2_input_data_qc/Hifi/{sample}.hifi.tsv",
+        tsv="{sample}/s2_input_data_qc/HiFi/{sample}.hifi.tsv",
     conda:
         "../../envs/seqkit.yml"
     threads:
@@ -48,7 +48,7 @@ rule get_input_hic_stats:
 
 rule summarise_input_data_stats_single_sample:
     input:
-        hifi="{sample}/s2_input_data_qc/Hifi/{sample}.hifi.tsv",
+        hifi="{sample}/s2_input_data_qc/HiFi/{sample}.hifi.tsv",
         hic1=lambda w: f"{w.sample}/s2_input_data_qc/HiC1/{w.sample}.hic1.tsv" if sampleInfo[w.sample]["has_hic"] else [],
         hic2=lambda w: f"{w.sample}/s2_input_data_qc/HiC2/{w.sample}.hic2.tsv" if sampleInfo[w.sample]["has_hic"] else [],
     output:
@@ -76,7 +76,7 @@ rule summarise_input_data_stats_single_sample:
 
 rule summarise_input_data_stats_all_samples:
     input:
-        hifi=expand("{smp}/s2_input_data_qc/Hifi/{smp}.hifi.tsv",smp=SAMPLES),
+        hifi=expand("{smp}/s2_input_data_qc/HiFi/{smp}.hifi.tsv",smp=SAMPLES),
         hic1=expand("{smp}/s2_input_data_qc/HiC1/{smp}.hic1.tsv",smp=HICSAMPLES),
         hic2=expand("{smp}/s2_input_data_qc/HiC2/{smp}.hic2.tsv",smp=HICSAMPLES),
     output:

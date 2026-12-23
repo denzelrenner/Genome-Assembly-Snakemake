@@ -1,7 +1,7 @@
 rule run_gphase:
     input:
         fa="{sample}/s4a_run_hifiasm/{sample}.p_utg.fa",
-        hifi="{sample}/s1_get_input_data/Hifi/{sample}.fastq.gz",
+        hifi="{sample}/s1_get_input_data/HiFi/{sample}.fastq.gz",
         hic1="{sample}/s1_get_input_data/HiC1/{sample}.hic_1.fq.gz",
         hic2="{sample}/s1_get_input_data/HiC2/{sample}.hic_2.fq.gz",
     output:

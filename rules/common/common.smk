@@ -25,7 +25,7 @@ def set_rule_target():
     outFiles.extend(expand("{smp}/s3_estimate_ploidy/genomescope/{smp}_{png}.png",smp=SAMPLES,png=['transformed_log_plot','transformed_linear_plot','log_plot','linear_plot']))
 
     # add hifi stats file for all individuals
-    outFiles.extend(expand("{smp}/s2_input_data_qc/Hifi/{smp}.hifi.tsv",smp=SAMPLES))
+    outFiles.extend(expand("{smp}/s2_input_data_qc/HiFi/{smp}.hifi.tsv",smp=SAMPLES))
     
     # add hic stats file for HIC individuals
     outFiles.extend(expand("{smp}/s2_input_data_qc/HiC{pairedEnd}/{smp}.hic{pairedEnd}.tsv",smp=HICSAMPLES,pairedEnd=[1,2]))

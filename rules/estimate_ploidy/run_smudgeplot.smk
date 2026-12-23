@@ -1,6 +1,6 @@
 rule run_smudgeplot:
     input:
-        fastq="{sample}/s1_get_input_data/Hifi/{sample}.fastq.gz"
+        fastq="{sample}/s1_get_input_data/HiFi/{sample}.fastq.gz"
     output:
         plots=expand("{{sample}}/s3_estimate_ploidy/smudgeplot/{{sample}}_{png}.png",png=['smudgeplot','smudgeplot_log10','centralities'])
     params:

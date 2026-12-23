@@ -1,6 +1,6 @@
 rule run_hifiasm:
     input:
-        hifi="{sample}/s1_get_input_data/Hifi/{sample}.fastq.gz",
+        hifi="{sample}/s1_get_input_data/HiFi/{sample}.fastq.gz",
         hic1=lambda w: f"{w.sample}/s1_get_input_data/HiC1/{w.sample}.hic_1.fq.gz" if sampleInfo[w.sample]['has_hic'] else [],
         hic2=lambda w: f"{w.sample}/s1_get_input_data/HiC2/{w.sample}.hic_2.fq.gz" if sampleInfo[w.sample]['has_hic'] else []
     output:

@@ -99,7 +99,7 @@ rule create_hic_coverage_bedgraph:
 rule create_hifi_coverage_bedgraph:
     input:
         fa=get_scaffold_fasta,
-        hifiFastq="{sample}/s1_get_input_data/Hifi/{sample}.fastq.gz",
+        hifiFastq="{sample}/s1_get_input_data/HiFi/{sample}.fastq.gz",
     output:
         hifiCovBedgraph="{sample}/s6_build_pretextmap/mapping_coverage/hifi/coverage_output_hifi.bedgraph",
         bam="{sample}/s6_build_pretextmap/mapping_coverage/hifi/hifi_sorted.bam",
