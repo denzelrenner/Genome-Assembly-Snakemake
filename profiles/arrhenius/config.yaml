@@ -1,0 +1,5 @@
+default-resources:
+    slurm_partition: cpu
+    slurm_account: naiss2026-3-790-cpu
+    mem_mb: 32000
+    runtime: 120
