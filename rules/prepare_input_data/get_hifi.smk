@@ -50,17 +50,26 @@ rule get_hifi:
         export PATH=$CONDA_PREFIX/bin:$PATH
         export PATH=$CONDA_PREFIX/bin/DB:$PATH
 
-        # get name of directory of hifi file
-        hifiDir=$(dirname {params.hifi})
+        # move into outdir
+        cd {wildcards.sample}/s1_get_input_data/HiFi
+
+        # get base filename symlink
+        hifiFile=$(basename {params.hifi})
+
+        # create symlink to file
+        ln -s {params.hifi} ./
 
         # run filter script
         hifiadapterfilt.sh \
-            -p $hifiDir/ \
+            -p "all" \
             -l 44 \
             -m 97 \
             -t {threads} \
-            -o {wildcards.sample}/s1_get_input_data/HiFi
+            -o ./
 
+        # remove symlink 
+        rm $hifiFile
+        
         # change name 
-        mv {wildcards.sample}/s4_get_input_reads/HiFi/*.filt.fastq.gz {output.fastq}
+        mv {wildcards.sample}/s1_get_input_data/HiFi/*.filt.fastq.gz {output.fastq}
         '''
