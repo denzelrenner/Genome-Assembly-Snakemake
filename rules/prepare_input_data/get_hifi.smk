@@ -29,9 +29,7 @@ import os
 #             ln -s {params.hifi} {output.fastq}
 
 #         fi
-#         '''
-
-        
+#         '''        
 rule get_hifi:
     output:
         fastq="{sample}/s1_get_input_data/HiFi/{sample}.fastq.gz"
@@ -47,9 +45,10 @@ rule get_hifi:
         operation=lambda w: sampleInfo[w.sample]['hifi_operation'],
     shell:
         '''
-        export PATH=$CONDA_PREFIX/bin:$PATH
-        export PATH=$CONDA_PREFIX/bin/DB:$PATH
+        export PATH=$PATH:$CONDA_PREFIX/bin        
+        export PATH=$PATH:$CONDA_PREFIX/bin/DB
 
+	
         # move into outdir
         cd {wildcards.sample}/s1_get_input_data/HiFi
 
@@ -61,7 +60,7 @@ rule get_hifi:
 
         # run filter script
         hifiadapterfilt.sh \
-            -p "all" \
+            -p {wildcards.sample} \
             -l 44 \
             -m 97 \
             -t {threads} \
