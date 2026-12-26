@@ -34,7 +34,7 @@ import os
         
 rule get_hifi:
     output:
-        fastq="{sample}/s4_get_input_reads/HiFi/{sample}.fastq.gz"
+        fastq="{sample}/s1_get_input_data/HiFi/{sample}.fastq.gz"
     conda:
         "../../envs/hifiadapterfilt.yml"
     threads:
@@ -59,8 +59,8 @@ rule get_hifi:
             -l 44 \
             -m 97 \
             -t {threads} \
-            -o {sample}/s4_get_input_reads/HiFi
+            -o {wildcards.sample}/s1_get_input_data/HiFi
 
         # change name 
-        mv {sample}/s4_get_input_reads/HiFi/*.filt.fastq.gz {output.fastq}
+        mv {wildcards.sample}/s4_get_input_reads/HiFi/*.filt.fastq.gz {output.fastq}
         '''
