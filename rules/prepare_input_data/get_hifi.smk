@@ -42,11 +42,12 @@ rule get_hifi:
         mem_mb=10000,
     params:
         hifi=lambda w: sampleInfo[w.sample]['HiFi'],
+        hifiadapterfiltDB=config['hifiadapterfiltDB_path'],
         operation=lambda w: sampleInfo[w.sample]['hifi_operation'],
     shell:
         '''
         export PATH=$PATH:$CONDA_PREFIX/bin        
-        export PATH=$PATH:$CONDA_PREFIX/bin/DB
+        export PATH=$PATH:{params.hifiadapterfiltDB}
 
 	
         # move into outdir
